@@ -1,0 +1,24 @@
+class Solution {
+    public int bulbSwitch(int n) {
+      double squareRoot = Math.sqrt(n);
+      int bulbsOn = (int)squareRoot;
+      return bulbsOn;
+    }
+}
+
+/* 
+
+- n number of bulbs aur rounds dono hain.
+- Har round mein us round number ke multiples toggle hote hain.
+- Kisi bhi bulb ka total toggle count uske number of factors ke equal hota hai.
+- Odd toggles → ON, Even toggles → OFF.
+- Factors pairs mein aate hain, lekin perfect squares mein ek factor repeat hota hai 
+(jaise 4 × 4 = 16).
+- Isliye sirf perfect square wale bulbs ON rahenge.
+- Humein bas n tak ke perfect squares count karne hain, jo square root se mil jayenge.
+- Math.sqrt(n) calculate karke integer mein convert kar do.
+Example: n = 20 → ON bulbs: 1, 4, 9, 16 → Answer = 4.
+
+Approach: Mathematics + Pattern Recognition.
+
+TC: O(1) | SC: O(1)
