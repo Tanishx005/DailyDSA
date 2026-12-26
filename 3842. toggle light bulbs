@@ -1,0 +1,26 @@
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+
+        boolean[] status = new boolean[101];       // boolean array of size 101
+
+        /* Toggle each bulb */
+        for (int bulb : bulbs) {
+            if (status[bulb] == false) {
+                status[bulb] = true;              // off hai toh on ho jayega
+            } else {
+                status[bulb] = false;             // on hai toh off ho jayega
+            }
+        }
+
+        List<Integer> ans = new ArrayList<>();
+
+        /* Store all bulbs which are ON */
+        for (int i = 1; i <= 100; i++) {
+            if (status[i] == true) {                 // boolean arr mein check krliya
+                ans.add(i);                          // bulb on hai toh ans mein add krdo
+            }
+        }
+
+        return ans;
+    }
+}
