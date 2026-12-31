@@ -1,0 +1,20 @@
+class Solution {
+    public int findCenter(int[][] edges) {
+
+        int a = edges[0][0];
+        int b = edges[0][1];
+        int c = edges[1][0];
+        int d = edges[1][1];
+
+        if (a == c || a == d) {
+            return a;
+        }
+        return b;
+
+    }
+}
+
+
+/*Star graph mein center node har edge mein present hoti hai. Isliye sirf first two edges ka common element find karna hai. 
+Pehli edge ke first element ko dusri edge ke dono elements se compare karo. Agar match milta hai toh a return karo, otherwise b.
+Koi loop, BFS ya DFS required nahi hai.
