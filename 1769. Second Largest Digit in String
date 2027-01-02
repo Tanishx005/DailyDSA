@@ -1,0 +1,22 @@
+class Solution {
+    public int secondHighest(String s) {
+
+        ArrayList<Integer> num = new ArrayList<>();
+
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if(ch >= '0' && ch <= '9') {
+                int digit = ch - '0';
+                if(!num.contains(digit)) {
+                    num.add(digit);
+                }
+            }
+        }
+
+        if(num.size() < 2) {
+            return -1;
+        }
+        Collections.sort(num);
+        return num.get(num.size() - 2);
+    }
+}
